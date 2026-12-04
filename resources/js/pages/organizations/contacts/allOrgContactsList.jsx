@@ -16,6 +16,11 @@ function allOrgContactsList(){
 
     return(
         <>
+            <head>
+                <title>
+                    Contact List
+                </title>
+            </head>
             <div>
                 <h1>Contacts</h1>
                     <span className="badge rounded-pill text-bg-light border fw-semibold px-2 py-1">

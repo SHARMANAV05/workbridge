@@ -81,311 +81,320 @@ function EmployeeList() {
 
 
         return (
-        <div className='container mt-4'>
-            {showModal && (
-                <>
-                    <div className="custom-backdrop"></div>
-                    <div className="modal show mt-5" style={{ display: "block" }}>
-                        <div className="modal-dialog modal-lg">
-                            <div className="modal-content">
+        <>
+            <head>
+                <title>
+                    Employee List
+                </title>   
+            </head>
+            <div className='container mt-4'>
+                {showModal && (
+                    <>
+                        <div className="custom-backdrop"></div>
+                        <div className="modal show mt-5" style={{ display: "block" }}>
+                            <div className="modal-dialog modal-lg">
+                                <div className="modal-content">
 
-                                <header className="modal-header">
-                                    <h1 className="modal-title" id="modal-title-org">
-                                        Edit Employee
-                                    </h1>
-                                    <button
-                                        type="button"
-                                        className="btn-close"
-                                        aria-label="Close modal"
-                                        onClick={() => setShowModal(false)}                                      
-                                    ></button>
-                                </header>
+                                    <header className="modal-header">
+                                        <h1 className="modal-title" id="modal-title-org">
+                                            Edit Employee
+                                        </h1>
+                                        <button
+                                            type="button"
+                                            className="btn-close"
+                                            aria-label="Close modal"
+                                            onClick={() => setShowModal(false)}                                      
+                                        ></button>
+                                    </header>
 
-                                <div className="modal-body">
-                                    <form>
+                                    <div className="modal-body">
+                                        <form>
 
-                                        <div className="row mb-3">
+                                            <div className="row mb-3">
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="first_name">
-                                                    First Name
-                                                </label>
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="first_name">
+                                                        First Name
+                                                    </label>
 
-                                                <input
-                                                    className="form-control"
-                                                    id="first_name"
-                                                    name="first_name"
-                                                    type="text"
-                                                    value={selectedEmployees?.first_name}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, first_name: e.target.value
-                                                    })}
-                                                />
+                                                    <input
+                                                        className="form-control"
+                                                        id="first_name"
+                                                        name="first_name"
+                                                        type="text"
+                                                        value={selectedEmployees?.first_name}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, first_name: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="last_name">
+                                                        Last Name
+                                                    </label>
+
+                                                    <input
+                                                        className="form-control"
+                                                        id="last_name"
+                                                        name="last_name"
+                                                        type="text"
+                                                        value={selectedEmployees?.last_name}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, last_name: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
                                             </div>
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="last_name">
-                                                    Last Name
-                                                </label>
+                                            <div className="row mb-3">
 
-                                                <input
-                                                    className="form-control"
-                                                    id="last_name"
-                                                    name="last_name"
-                                                    type="text"
-                                                    value={selectedEmployees?.last_name}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, last_name: e.target.value
-                                                    })}
-                                                />
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="gender">
+                                                        Gender
+                                                    </label>
+
+                                                    <select
+                                                        className="form-select"
+                                                        name="gender"
+                                                        id="gender"
+                                                        value={selectedEmployees?.gender}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, gender: e.target.value
+                                                        })}
+                                                    >
+                                                        <option disabled>Select Gender</option>
+                                                        <option value="male">Male</option>
+                                                        <option value="female">Female</option>
+                                                        <option value="other">Other</option>
+                                                    </select>
+                                                </div>
+
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="dob">
+                                                        Date of Birth
+                                                    </label>
+
+                                                    <input
+                                                        className="form-control"
+                                                        id="dob"
+                                                        name="dob"
+                                                        type="date"
+                                                        value={selectedEmployees?.dob}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, dob: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
                                             </div>
 
-                                        </div>
+                                            <div className="row mb-3">
 
-                                        <div className="row mb-3">
+                                                <div className="col-12">
+                                                    <label className="form-label" htmlFor="email">
+                                                        Email
+                                                    </label>
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="gender">
-                                                    Gender
-                                                </label>
+                                                    <input
+                                                        className="form-control"
+                                                        id="email"
+                                                        name="email"
+                                                        type="text"
+                                                        value={selectedEmployees?.email}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, email: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
 
-                                                <select
-                                                    className="form-select"
-                                                    name="gender"
-                                                    id="gender"
-                                                    value={selectedEmployees?.gender}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, gender: e.target.value
-                                                    })}
-                                                >
-                                                    <option disabled>Select Gender</option>
-                                                    <option value="male">Male</option>
-                                                    <option value="female">Female</option>
-                                                    <option value="other">Other</option>
-                                                </select>
                                             </div>
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="dob">
-                                                    Date of Birth
-                                                </label>
+                                            <div className="row mb-3">
 
-                                                <input
-                                                    className="form-control"
-                                                    id="dob"
-                                                    name="dob"
-                                                    type="date"
-                                                    value={selectedEmployees?.dob}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, dob: e.target.value
-                                                    })}
-                                                />
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="contact_number">
+                                                        Contact Number
+                                                    </label>
+
+                                                    <input
+                                                        className="form-control"
+                                                        id="contact_number"
+                                                        name="contact_number"
+                                                        type="contact"
+                                                        value={selectedEmployees?.contact_number}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, contact_number: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="skill_type">
+                                                        Skill Type
+                                                    </label>
+
+                                                    <input
+                                                        className="form-control"
+                                                        id="skill_type"
+                                                        name="skill_type"
+                                                        type="contact"
+                                                        value={selectedEmployees?.skill_type}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, skill_type: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
                                             </div>
 
-                                        </div>
+                                            <div className="row mb-3">
 
-                                        <div className="row mb-3">
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="experience_years">
+                                                        Experience Years
+                                                    </label>
 
-                                            <div className="col-12">
-                                                <label className="form-label" htmlFor="email">
-                                                    Email
-                                                </label>
+                                                    <input
+                                                        className="form-control"
+                                                        id="experience_years"
+                                                        name="experience_years"
+                                                        type="contact"
+                                                        value={selectedEmployees?.experience_years}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, experience_years: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
 
-                                                <input
-                                                    className="form-control"
-                                                    id="email"
-                                                    name="email"
-                                                    type="text"
-                                                    value={selectedEmployees?.email}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, email: e.target.value
-                                                    })}
-                                                />
+                                                <div className="col-md-6">
+                                                    <label className="form-label" htmlFor="country">
+                                                        Country
+                                                    </label>
+
+                                                    <input
+                                                        className="form-control"
+                                                        id="country"
+                                                        name="country"
+                                                        type="contact"
+                                                        value={selectedEmployees?.country}
+                                                        onChange={(e) => setSelectedEmployees({
+                                                            ...selectedEmployees, country: e.target.value
+                                                        })}
+                                                    />
+                                                </div>
+
                                             </div>
 
-                                        </div>
+                                        </form>
+                                    </div>
 
-                                        <div className="row mb-3">
+                                    <div className="modal-footer">
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="contact_number">
-                                                    Contact Number
-                                                </label>
+                                        <button
+                                            type="button"
+                                            className="btn btn-secondary"
+                                            onClick={() => setShowModal(false)}
+                                        >
+                                            Cancel
+                                        </button>
 
-                                                <input
-                                                    className="form-control"
-                                                    id="contact_number"
-                                                    name="contact_number"
-                                                    type="contact"
-                                                    value={selectedEmployees?.contact_number}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, contact_number: e.target.value
-                                                    })}
-                                                />
-                                            </div>
+                                        <button
+                                            type="button"
+                                            className="btn btn-primary"
+                                            onClick={() => handleUpdate(selectedEmployees)}
+                                        >
+                                            Update
+                                        </button>
 
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="skill_type">
-                                                    Skill Type
-                                                </label>
+                                    </div>
 
-                                                <input
-                                                    className="form-control"
-                                                    id="skill_type"
-                                                    name="skill_type"
-                                                    type="contact"
-                                                    value={selectedEmployees?.skill_type}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, skill_type: e.target.value
-                                                    })}
-                                                />
-                                            </div>
-
-                                        </div>
-
-                                        <div className="row mb-3">
-
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="experience_years">
-                                                    Experience Years
-                                                </label>
-
-                                                <input
-                                                    className="form-control"
-                                                    id="experience_years"
-                                                    name="experience_years"
-                                                    type="contact"
-                                                    value={selectedEmployees?.experience_years}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, experience_years: e.target.value
-                                                    })}
-                                                />
-                                            </div>
-
-                                            <div className="col-md-6">
-                                                <label className="form-label" htmlFor="country">
-                                                    Country
-                                                </label>
-
-                                                <input
-                                                    className="form-control"
-                                                    id="country"
-                                                    name="country"
-                                                    type="contact"
-                                                    value={selectedEmployees?.country}
-                                                    onChange={(e) => setSelectedEmployees({
-                                                        ...selectedEmployees, country: e.target.value
-                                                    })}
-                                                />
-                                            </div>
-
-                                        </div>
-
-                                    </form>
                                 </div>
-
-                                <div className="modal-footer">
-
-                                    <button
-                                        type="button"
-                                        className="btn btn-secondary"
-                                        onClick={() => setShowModal(false)}
-                                    >
-                                        Cancel
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className="btn btn-primary"
-                                        onClick={() => handleUpdate(selectedEmployees)}
-                                    >
-                                        Update
-                                    </button>
-
-                                </div>
-
                             </div>
                         </div>
-                    </div>
-                </>
-            )}
+                    </>
+                )}
 
-            <div className={showModal ? "employee-content blur-background" : "employee-content"}></div>
-            <h2 className='mb-3'>Employees</h2>
-            <p>Total: {employees.length}</p>
-            <table className='table employee-table' style={{ tableLayout: 'auto'}}>
-                <thead className='table-dark'>
-                    <tr className='text-center'>
-                        <th>ID</th>
-                        <th>Employee</th>
-                        <th>Email</th>
-                    <th>Skill</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {employees.map((emp, index) => {
+                <div className={showModal ? "employee-content blur-background" : "employee-content"}></div>
+                <h2 className='mb-3'>Employees</h2>
+                <p>Total: {employees.length}</p>
+                <table className='table employee-table' style={{ tableLayout: 'auto'}}>
+                    <thead className='table-dark'>
+                        <tr className='text-center'>
+                            <th>ID</th>
+                            <th>Employee</th>
+                            <th>Email</th>
+                        <th>Skill</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {employees.map((emp, index) => {
 
-                    // console.log(emp);
+                        // console.log(emp);
 
-                    return (
-                        <tr key={emp.id}>
-                            <td className='text-center w-auto'>{index + 1}</td>
-                            <td className=' w-auto'>{emp.first_name} {emp.last_name}</td>
-                            <td>{emp.email}</td>
-                            <td>{emp.skill_type}</td>
+                        return (
+                            <tr key={emp.id}>
+                                <td className='text-center w-auto'>{index + 1}</td>
+                                <td className=' w-auto'>{emp.first_name} {emp.last_name}</td>
+                                <td>{emp.email}</td>
+                                <td>{emp.skill_type}</td>
 
-                            
-                            {/* <td className="text-end">
-                                <div className="d-flex justify-content-end align-items-center gap-1">
-                                    <button 
-                                        className="action-btn text-warning"
-                                        onClick={() => handleEdit(emp)}
-                                    >
-                                        <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>edit</span>                                        
-                                    </button>
+                                
+                                {/* 
+                                    <td className="text-end">
+                                        <div className="d-flex justify-content-end align-items-center gap-1">
+                                            <button 
+                                                className="action-btn text-warning"
+                                                onClick={() => handleEdit(emp)}
+                                            >
+                                                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>edit</span>                                        
+                                            </button>
 
-                                    <span className="action-divider">|</span> 
+                                            <span className="action-divider">|</span> 
 
-                                    <button 
-                                        className="action-btn text-danger"
-                                        onClick={() => handleDelete(emp.id)}
-                                    >
-                                        <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>delete</span>                                        
-                                    </button>
-                                </div>
-                            </td>                             */}
+                                            <button 
+                                                className="action-btn text-danger"
+                                                onClick={() => handleDelete(emp.id)}
+                                            >
+                                                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>delete</span>                                        
+                                            </button>
+                                        </div>
+                                    </td>                             
+                                */}
 
-                            <td>
-                                <div className="action-group">
-                                    <button
-                                        className="action-btn edit-btn"
-                                        onClick={() => handleEdit(emp)}
-                                        title="Edit Employee"
-                                    >
-                                        <span className="material-symbols-outlined">
-                                            edit
-                                        </span>
-                                    </button>
-                                        <span className="action-divider">|</span> 
-                                    <button
-                                        className="action-btn delete-btn"
-                                        onClick={() => handleDelete(emp.id)}
-                                        title="Delete Employee"
-                                    >
-                                        <span className="material-symbols-outlined">
-                                            delete
-                                        </span>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    );
+                                <td>
+                                    <div className="action-group">
+                                        <button
+                                            className="action-btn edit-btn"
+                                            onClick={() => handleEdit(emp)}
+                                            title="Edit Employee"
+                                        >
+                                            <span className="material-symbols-outlined">
+                                                edit
+                                            </span>
+                                        </button>
+                                            <span className="action-divider">|</span> 
+                                        <button
+                                            className="action-btn delete-btn"
+                                            onClick={() => handleDelete(emp.id)}
+                                            title="Delete Employee"
+                                        >
+                                            <span className="material-symbols-outlined">
+                                                delete
+                                            </span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        );
 
-                })}
-            </tbody>
-            </table>
-        </div>
+                    })}
+                </tbody>
+                </table>
+            </div>
+        </>     
     );
 }
 

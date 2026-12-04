@@ -300,6 +300,12 @@ function OrganizationList(){
                     </div>
                 </>
             )}
+
+            <head>
+                <title>
+                    Organization List
+                </title>
+            </head>
             <div className="organization-table-container">
                 <div className="row d-flex">
                     <div className="col-8   ">

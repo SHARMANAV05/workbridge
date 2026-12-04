@@ -129,6 +129,12 @@ function OrganizationContact() {
 
     return (
         <>
+            <head>
+                <title>
+                    Create Contact
+                </title>
+            </head>
+
             <div className="container py-4">
 
                 {/* ==========================

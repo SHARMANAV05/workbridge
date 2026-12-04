@@ -15,6 +15,20 @@ body {
     overflow-x: hidden;
 }
 
+
+/* Chrome, Edge, Safari */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
 /* Material Symbols */
 
 .material-symbols-outlined {
